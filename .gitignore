@@ -1,0 +1,17 @@
+# SITL working directory: eeprom, logs, terrain cache
+sitl/run/
+
+# ArduPilot logs and telemetry (large, regenerated every run)
+*.bin
+*.tlog
+*.tlog.raw
+
+# Python
+__pycache__/
+.venv/
+
+# Build output
+build/
+
+# macOS
+.DS_Store
