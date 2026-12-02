@@ -29,3 +29,27 @@ UDP 14551 is left free for pymavlink scripts.
 GLOBAL_POSITION_INT, SYS_STATUS and VFR_HUD.
 
 ![QGroundControl connected to SITL](images/02-qgc-sitl.png)
+
+## Step 2. Mission planned in QGroundControl
+
+**What:** a square mission drawn on the map in QGroundControl, uploaded to the
+autopilot and driven in AUTO mode, ending with Return to Launch.
+
+**Why:** on the real car missions are planned in QGroundControl, not typed by hand.
+Saving them as `.plan` files keeps routes in git next to the code.
+
+**How to reproduce:**
+
+1. `./sitl/run_sitl.sh`, open QGroundControl.
+2. Plan → File → Open → `sitl/missions/square.plan` → Upload.
+3. Fly → Arm → mode Auto.
+
+**How it works:** QGroundControl uploads the mission with the MAVLink mission
+protocol (`MISSION_COUNT` → `MISSION_ITEM_INT` × N → `MISSION_ACK`).
+The mission is stored in the autopilot, so it keeps running even if the ground
+station disconnects. Waypoints are `MAV_CMD_NAV_WAYPOINT` (16), the last item is
+`MAV_CMD_NAV_RETURN_TO_LAUNCH` (20).
+
+**Result:** the rover drove the square and returned home.
+
+![Square mission in QGroundControl](images/02-mission-square.png)
