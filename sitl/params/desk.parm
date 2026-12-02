@@ -1,0 +1,17 @@
+# RC Rover v2 — desk (SITL) safety settings
+# Load with: param load <path>/sitl/params/desk.parm
+
+# Ground station failsafe: stop after 5 s without heartbeat
+FS_GCS_ENABLE    1
+FS_GCS_TIMEOUT   5
+FS_ACTION        2
+
+# Battery failsafe: stop below 10.5 V (SITL 3S battery)
+BATT_LOW_VOLT    10.5
+BATT_FS_LOW_ACT  2
+
+# Geofence: circle around home, stop on breach
+FENCE_ENABLE     1
+FENCE_TYPE       2
+FENCE_RADIUS     40
+FENCE_ACTION     2
