@@ -29,15 +29,15 @@ Details: [docs/architecture.md](docs/architecture.md)
 
 Each stage has two halves: **desk** (simulator + my hardware) and **real** (on the car).
 
-| #   | Stage               | Desk | Real | Notes |
-| --- | ------------------- | ---- | ---- | ----- |
-| 1   | Platform            | ☐    | ☐    |       |
-| 2   | Autonomy            | ☐    | ☐    |       |
-| 3   | Video & Wi-Fi       | ☐    | ☐    |       |
-| 4   | ArduPilot developer | ☐    | ☐    |       |
-| 5   | My module           | ☐    | ☐    |       |
-| 6   | Long range (4G)     | ☐    | ☐    |       |
-| 7   | Own PCB             | ☐    | ☐    |       |
+| #   | Stage               | Desk | Real | Notes                                |
+| --- | ------------------- | ---- | ---- | ------------------------------------ |
+| 1   | Platform            | ☐    | ☐    |                                      |
+| 2   | Autonomy            | ☑    | ☐    | [report](docs/stages/02-autonomy.md) |
+| 3   | Video & Wi-Fi       | ☐    | ☐    |                                      |
+| 4   | ArduPilot developer | ☐    | ☐    |                                      |
+| 5   | My module           | ☐    | ☐    |                                      |
+| 6   | Long range (4G)     | ☐    | ☐    |                                      |
+| 7   | Own PCB             | ☐    | ☐    |                                      |
 
 ## Quick start
 
