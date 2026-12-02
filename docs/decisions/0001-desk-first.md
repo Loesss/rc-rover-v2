@@ -5,28 +5,21 @@
 
 ## Context
 
-The real car needs a flight controller, radio, GPS and a hobby-grade RC car
-(about 20–30k UAH). Buying everything at once is not possible right now.
-At the same time ArduPilot can run as SITL on a computer, and I already own
-an STM32 board, servos, a motor driver, sensors and an ESP32.
+The real car needs a flight controller, radio, GPS and a hobby-grade RC car (about 20–30k UAH).
+ArduPilot runs as SITL on a computer, and I already own an STM32 board, servo, sensors and display.
 
 ## Decision
 
-Build every stage on the desk first: ArduPilot SITL replaces the car, and my
-real hardware connects to it over the same MAVLink interfaces it will use in
-the car. Buy real parts gradually and move each stage to the car when its
-parts arrive.
+Build everything on the desk first: SITL replaces the car, my hardware connects to it over the
+same MAVLink interfaces. Buy parts gradually and move each stage to the car when they arrive.
 
 ## Consequences
 
-- Progress does not wait for purchases; most of the software is ready before the car.
-- Bugs are found in the simulator, where nothing can crash or burn.
-- Missions, parameters and Lua scripts written for SITL are reused in the car.
-- Not covered on the desk: real GPS reception, compass calibration, tuning on a
-  real chassis. These are done in the "real" half of each stage.
+- Progress does not wait for purchases; software, parameters and missions are ready before the car.
+- Bugs are found where nothing can crash or burn.
+- Not covered on the desk: real GPS, compass calibration, tuning on a real chassis.
 
 ## Alternatives considered
 
-- **Wait until all parts are bought** — months without progress.
-- **Use only a toy car** — no proportional steering, no space for electronics,
-  does not reflect a real rover.
+- **Wait for all parts** — months without progress.
+- **Toy car** — no proportional steering, no room for electronics.

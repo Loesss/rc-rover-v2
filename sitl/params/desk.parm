@@ -1,17 +1,31 @@
-# RC Rover v2 — desk (SITL) safety settings
-# Load with: param load <path>/sitl/params/desk.parm
+# RC Rover v2 — desk (SITL) parameters.
+# Applied automatically by sitl/run_sitl.sh (--add-param-file).
+# On the real car these become the starting point, with thresholds adjusted.
 
-# Ground station failsafe: stop after 5 s without heartbeat
+# --- Ground station failsafe: stop after 5 s without a GCS heartbeat ---
 FS_GCS_ENABLE    1
 FS_GCS_TIMEOUT   5
 FS_ACTION        2
 
-# Battery failsafe: stop below 10.5 V (SITL 3S battery)
+# --- Battery failsafe: stop below 10.5 V (SITL simulates a 3S battery) ---
 BATT_LOW_VOLT    10.5
 BATT_FS_LOW_ACT  2
 
-# Geofence: circle around home, stop on breach
+# --- Geofence: 40 m circle around home, stop on breach ---
 FENCE_ENABLE     1
 FENCE_TYPE       2
 FENCE_RADIUS     40
 FENCE_ACTION     2
+
+# --- Desk module on SERIAL2 (MAVLink 2, 115200) ---
+SERIAL2_PROTOCOL 2
+SERIAL2_BAUD     115
+# SERVO_OUTPUT_RAW is in the RC_CHAN stream: 10 Hz to the module
+SR2_RC_CHAN      10
+SR2_EXT_STAT     1
+SR2_POSITION     0
+SR2_EXTRA1       0
+SR2_EXTRA2       0
+SR2_EXTRA3       0
+SR2_RAW_SENS     0
+SR2_PARAMS       0
